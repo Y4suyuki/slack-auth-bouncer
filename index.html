@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Logging in...</title>
+</head>
+<body>
+    <p>Please wait, redirecting to the app...</p>
+    <script>
+        // 1. Get the 'code' that Slack sent us
+        const params = new URLSearchParams(window.location.search);
+        const code = params.get('code');
+        const error = params.get('error');
+
+        // 2. The Custom Protocol for your app
+        // CHANGE THIS if you used a different name in main.js
+        const appProtocol = "my-slack-app://auth/callback";
+
+        // 3. Bounce!
+        if (code) {
+            // Redirect to your Electron App
+            window.location.href = `${appProtocol}?code=${code}`;
+            
+            // Optional: Close this tab after 3 seconds
+            setTimeout(() => { window.close(); }, 3000);
+        } else if (error) {
+            document.body.innerText = "Error from Slack: " + error;
+        } else {
+            document.body.innerText = "No code found. Did you start from the app?";
+        }
+    </script>
+</body>
+</html>
